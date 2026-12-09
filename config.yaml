@@ -1,0 +1,62 @@
+project:
+  name: real-estate-intelligence-platform
+  version: "0.1.0"
+
+crawler:
+  base_url: "https://www.primelands.lk"
+  max_pages: 50
+  max_depth: 3
+  max_concurrency: 2
+  request_delay_seconds: 2.0
+  timeout_ms: 30000
+  max_retries: 2
+  headless: true
+  respect_robots_txt: true
+
+paths:
+  raw_data: "data/raw"
+  markdown: "data/markdown"
+  corpus: "data/primelands_corpus.jsonl"
+  chunks: "data/chunks"
+  evaluation: "data/evaluation"
+  qdrant: "storage/qdrant"
+  cache: "storage/cache"
+  prompts: "prompts"
+  results: "results"
+  reports: "reports"
+  logs: "logs"
+
+chunking:
+  fixed:
+    chunk_size: 256
+
+  sliding:
+    chunk_size: 256
+    overlap: 64
+
+  semantic:
+    max_chunk_size: 512
+    similarity_threshold: 0.75
+
+  parent_child:
+    parent_size: 512
+    child_size: 128
+    child_overlap: 32
+
+  late:
+    chunk_size: 256
+
+retrieval:
+  top_k: 5
+
+cag:
+  similarity_threshold: 0.90
+  faq_prewarming: true
+
+crag:
+  confidence_threshold: 0.60
+  max_corrections: 2
+
+logging:
+  level: "INFO"
+  file: "logs/application.log"
