@@ -60,3 +60,5 @@ crag:
 logging:
   level: "INFO"
   file: "logs/application.log"
+  max_bytes: 10485760
+  backup_count: 5

@@ -7,11 +7,10 @@ from pydantic import ValidationError
 from real_estate_intelligence_platform.core.config import (
     AppConfig,
     ConfigurationError,
-    SlidingChunkingConfig,
     ParentChildChunkingConfig,
+    SlidingChunkingConfig,
     load_config,
 )
-
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -25,7 +24,7 @@ def raw_config():
     return yaml.safe_load(path.read_text(encoding="utf-8"))
 
 
-def test_load_valid_configuration():
+def test_load_valid_configuration(raw_config):
     """Verify that valid configuration can be loaded."""
 
     config = load_config(PROJECT_ROOT / "config.yaml")
@@ -33,6 +32,8 @@ def test_load_valid_configuration():
     assert isinstance(config, AppConfig)
     assert config.crawler.max_pages > 0
     assert config.retrieval.top_k > 0
+    assert config.logging.max_bytes == raw_config["logging"]["max_bytes"]
+    assert config.logging.backup_count == raw_config["logging"]["backup_count"]
 
 
 def test_paths_are_absolute():

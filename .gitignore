@@ -13,9 +13,14 @@ dist/
 
 # Testing and linting
 .pytest_cache/
+.pytest-tmp*/
 .ruff_cache/
 .coverage
+.coverage.*
+coverage.xml
 htmlcov/
+.tox/
+.nox/
 
 # Jupyter
 .ipynb_checkpoints/
@@ -41,3 +46,4 @@ logs/
 # Operating system
 .DS_Store
 Thumbs.db
+Desktop.ini

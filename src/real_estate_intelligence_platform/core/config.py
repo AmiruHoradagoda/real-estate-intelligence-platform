@@ -14,6 +14,7 @@ from pydantic import (
     model_validator,
 )
 
+from real_estate_intelligence_platform.core.exceptions import ConfigurationError
 
 # =============Shared Configuration Base =============
 # Common validation rules inherited by all configuration models.
@@ -223,6 +224,8 @@ class LoggingConfig(BaseConfig):
     ]
 
     file: Path
+    max_bytes: int = Field(gt=0)
+    backup_count: int = Field(ge=1)
 
 
 # =============Application Configuration =============
@@ -320,6 +323,8 @@ def load_config(
         resolved_logging = LoggingConfig(
             level=config.logging.level,
             file=(project_root / config.logging.file).resolve(),
+            max_bytes=config.logging.max_bytes,
+            backup_count=config.logging.backup_count,
         )
 
         return config.model_copy(
@@ -337,7 +342,3 @@ def load_config(
 
 # =============Configuration Errors =============
 # Custom exception used when configuration loading fails.
-
-
-class ConfigurationError(RuntimeError):
-    """Raised when application configuration cannot be loaded."""
